@@ -1,0 +1,386 @@
+{
+ "time_only": {
+  "config": null,
+  "n_features": 1,
+  "train_auroc": 0.6398404423688113,
+  "auroc": 0.5690757434986506,
+  "auroc_ci": [
+   0.5148634321277069,
+   0.6244067724783545
+  ],
+  "auprc": 0.039773673524399984,
+  "auprc_ci": [
+   0.027361587206748923,
+   0.06830190044230595
+  ],
+  "mean_predicted": 0.01475185256881829,
+  "prevalence": 0.013849551773418215,
+  "alarms": {
+   "target0.5_mute0": {
+    "threshold": 0.03191885478777287,
+    "patient_sensitivity": 0.17543859649122806,
+    "false_alarms_per_24h": 0.6722619202286605,
+    "alarm_ppv": 0.11603116031160311,
+    "median_lead_hours": 12.0
+   },
+   "target0.5_mute6": {
+    "threshold": 0.015508488580143514,
+    "patient_sensitivity": 0.39473684210526316,
+    "false_alarms_per_24h": 0.5335065609977914,
+    "alarm_ppv": 0.04997223764575236,
+    "median_lead_hours": 8.0
+   },
+   "target1.0_mute0": {
+    "threshold": 0.01901356116698813,
+    "patient_sensitivity": 0.3333333333333333,
+    "false_alarms_per_24h": 1.2194881122515266,
+    "alarm_ppv": 0.12053069485046099,
+    "median_lead_hours": 12.0
+   },
+   "target1.0_mute6": {
+    "threshold": 0.013824911563685665,
+    "patient_sensitivity": 0.4649122807017544,
+    "false_alarms_per_24h": 0.9974795374821359,
+    "alarm_ppv": 0.03382663847780127,
+    "median_lead_hours": 9.0
+   },
+   "target2.0_mute0": {
+    "threshold": 0.01632007122080229,
+    "patient_sensitivity": 0.35964912280701755,
+    "false_alarms_per_24h": 2.251266727296349,
+    "alarm_ppv": 0.07861153649821337,
+    "median_lead_hours": 12.0
+   },
+   "target2.0_mute6": {
+    "threshold": 0.011410613801275678,
+    "patient_sensitivity": 0.5877192982456141,
+    "false_alarms_per_24h": 1.992152786800052,
+    "alarm_ppv": 0.021142944691282365,
+    "median_lead_hours": 9.0
+   }
+  },
+  "utility": 0.22840551428931127
+ },
+ "logistic": {
+  "config": null,
+  "n_features": 163,
+  "train_auroc": 0.7922395784064621,
+  "auroc": 0.7259881965053516,
+  "auroc_ci": [
+   0.6840075851069152,
+   0.7687098135890365
+  ],
+  "auprc": 0.06715047251754247,
+  "auprc_ci": [
+   0.042181938569141215,
+   0.10475974281331966
+  ],
+  "mean_predicted": 0.015037507735202642,
+  "prevalence": 0.013849551773418215,
+  "alarms": {
+   "target0.5_mute0": {
+    "threshold": 0.05756309092510376,
+    "patient_sensitivity": 0.30701754385964913,
+    "false_alarms_per_24h": 0.77017019618033,
+    "alarm_ppv": 0.10701373825018076,
+    "median_lead_hours": 4.0
+   },
+   "target0.5_mute6": {
+    "threshold": 0.02241161952084869,
+    "patient_sensitivity": 0.6140350877192983,
+    "false_alarms_per_24h": 0.518539690788619,
+    "alarm_ppv": 0.06257046223224352,
+    "median_lead_hours": 5.0
+   },
+   "target1.0_mute0": {
+    "threshold": 0.03766676872439743,
+    "patient_sensitivity": 0.40350877192982454,
+    "false_alarms_per_24h": 1.2325841236845525,
+    "alarm_ppv": 0.09126436781609196,
+    "median_lead_hours": 8.0
+   },
+   "target1.0_mute6": {
+    "threshold": 0.014103996186901955,
+    "patient_sensitivity": 0.7456140350877193,
+    "false_alarms_per_24h": 0.9734701831882552,
+    "alarm_ppv": 0.04555181901559156,
+    "median_lead_hours": 7.0
+   },
+   "target2.0_mute0": {
+    "threshold": 0.024596295797296105,
+    "patient_sensitivity": 0.5701754385964912,
+    "false_alarms_per_24h": 2.1820449525789267,
+    "alarm_ppv": 0.07617161716171617,
+    "median_lead_hours": 6.0
+   },
+   "target2.0_mute6": {
+    "threshold": 0.007978497212277636,
+    "patient_sensitivity": 0.8771929824561403,
+    "false_alarms_per_24h": 1.9840457321034168,
+    "alarm_ppv": 0.027807486631016044,
+    "median_lead_hours": 7.0
+   }
+  },
+  "utility": 0.18838600025179406
+ },
+ "boosting": {
+  "config": {
+   "leaves": 31,
+   "trees": 150
+  },
+  "n_features": 163,
+  "train_auroc": 0.9670028127736365,
+  "auroc": 0.8442353568366402,
+  "auroc_ci": [
+   0.8151678101470351,
+   0.8698019409332491
+  ],
+  "auprc": 0.12019107234185118,
+  "auprc_ci": [
+   0.08461304420319858,
+   0.18587776015893043
+  ],
+  "mean_predicted": 0.014652248729599035,
+  "prevalence": 0.013849551773418215,
+  "alarms": {
+   "target0.5_mute0": {
+    "threshold": 0.08447644125112334,
+    "patient_sensitivity": 0.47368421052631576,
+    "false_alarms_per_24h": 0.5930622320384565,
+    "alarm_ppv": 0.1843910806174957,
+    "median_lead_hours": 7.0
+   },
+   "target0.5_mute6": {
+    "threshold": 0.02098728128822663,
+    "patient_sensitivity": 0.7192982456140351,
+    "false_alarms_per_24h": 0.5082499675198129,
+    "alarm_ppv": 0.08013544018058691,
+    "median_lead_hours": 7.0
+   },
+   "target1.0_mute0": {
+    "threshold": 0.04852850675794711,
+    "patient_sensitivity": 0.6052631578947368,
+    "false_alarms_per_24h": 1.1278160322203457,
+    "alarm_ppv": 0.14773798303487276,
+    "median_lead_hours": 7.0
+   },
+   "target1.0_mute6": {
+    "threshold": 0.010547650376925047,
+    "patient_sensitivity": 0.8508771929824561,
+    "false_alarms_per_24h": 0.9906197219695986,
+    "alarm_ppv": 0.05305514157973174,
+    "median_lead_hours": 7.0
+   },
+   "target2.0_mute0": {
+    "threshold": 0.025785071273627808,
+    "patient_sensitivity": 0.6929824561403509,
+    "false_alarms_per_24h": 2.1078342211251138,
+    "alarm_ppv": 0.10499139414802065,
+    "median_lead_hours": 10.0
+   },
+   "target2.0_mute6": {
+    "threshold": 0.005551626293406323,
+    "patient_sensitivity": 1.0,
+    "false_alarms_per_24h": 1.9403923606599973,
+    "alarm_ppv": 0.0351937984496124,
+    "median_lead_hours": 7.0
+   }
+  },
+  "utility": 0.3479352889336523
+ },
+ "boosting_no_pattern": {
+  "config": {
+   "leaves": 31,
+   "trees": 50
+  },
+  "n_features": 95,
+  "train_auroc": 0.9219140237008253,
+  "auroc": 0.8310800756717678,
+  "auroc_ci": [
+   0.8019085187525515,
+   0.8576684675561218
+  ],
+  "auprc": 0.10966734108707332,
+  "auprc_ci": [
+   0.07784475344704002,
+   0.1686686191661253
+  ],
+  "mean_predicted": 0.01494602659801635,
+  "prevalence": 0.013849551773418215,
+  "alarms": {
+   "target0.5_mute0": {
+    "threshold": 0.07728622612814451,
+    "patient_sensitivity": 0.42105263157894735,
+    "false_alarms_per_24h": 0.6114590100038976,
+    "alarm_ppv": 0.1753574432296047,
+    "median_lead_hours": 8.5
+   },
+   "target0.5_mute6": {
+    "threshold": 0.021358661967881748,
+    "patient_sensitivity": 0.7017543859649122,
+    "false_alarms_per_24h": 0.5085617773158373,
+    "alarm_ppv": 0.07748868778280543,
+    "median_lead_hours": 6.0
+   },
+   "target1.0_mute0": {
+    "threshold": 0.04856517463431592,
+    "patient_sensitivity": 0.5263157894736842,
+    "false_alarms_per_24h": 1.0648304534234116,
+    "alarm_ppv": 0.14109657947686116,
+    "median_lead_hours": 9.5
+   },
+   "target1.0_mute6": {
+    "threshold": 0.011519919107714981,
+    "patient_sensitivity": 0.8333333333333334,
+    "false_alarms_per_24h": 1.0121345978952838,
+    "alarm_ppv": 0.04893055962496338,
+    "median_lead_hours": 7.0
+   },
+   "target2.0_mute0": {
+    "threshold": 0.026788603866241104,
+    "patient_sensitivity": 0.6754385964912281,
+    "false_alarms_per_24h": 2.09629725867221,
+    "alarm_ppv": 0.10252302763315979,
+    "median_lead_hours": 11.0
+   },
+   "target2.0_mute6": {
+    "threshold": 0.007546479321765768,
+    "patient_sensitivity": 1.0,
+    "false_alarms_per_24h": 1.9500584643367547,
+    "alarm_ppv": 0.035471930906847624,
+    "median_lead_hours": 8.0
+   }
+  },
+  "utility": 0.2911651768853078
+ },
+ "boosting_no_time": {
+  "config": {
+   "leaves": 31,
+   "trees": 125
+  },
+  "n_features": 162,
+  "train_auroc": 0.9608175989197232,
+  "auroc": 0.8429771886241613,
+  "auroc_ci": [
+   0.8127291455580177,
+   0.8679725008699744
+  ],
+  "auprc": 0.11032950272718246,
+  "auprc_ci": [
+   0.07526431201346956,
+   0.1662150335107834
+  ],
+  "mean_predicted": 0.015151859123964107,
+  "prevalence": 0.013849551773418215,
+  "alarms": {
+   "target0.5_mute0": {
+    "threshold": 0.08467072442601793,
+    "patient_sensitivity": 0.47368421052631576,
+    "false_alarms_per_24h": 0.6251786410289724,
+    "alarm_ppv": 0.17928776094965207,
+    "median_lead_hours": 6.0
+   },
+   "target0.5_mute6": {
+    "threshold": 0.02141915748540602,
+    "patient_sensitivity": 0.6929824561403509,
+    "false_alarms_per_24h": 0.5051318695595687,
+    "alarm_ppv": 0.08111174134997164,
+    "median_lead_hours": 7.0
+   },
+   "target1.0_mute0": {
+    "threshold": 0.04943517208396742,
+    "patient_sensitivity": 0.6052631578947368,
+    "false_alarms_per_24h": 1.101624009354294,
+    "alarm_ppv": 0.14908477842003853,
+    "median_lead_hours": 10.0
+   },
+   "target1.0_mute6": {
+    "threshold": 0.010747933680007997,
+    "patient_sensitivity": 0.8859649122807017,
+    "false_alarms_per_24h": 0.9809536182928413,
+    "alarm_ppv": 0.05269497139415839,
+    "median_lead_hours": 7.0
+   },
+   "target2.0_mute0": {
+    "threshold": 0.02654078799035416,
+    "patient_sensitivity": 0.6842105263157895,
+    "false_alarms_per_24h": 2.0610627517214497,
+    "alarm_ppv": 0.10554803788903924,
+    "median_lead_hours": 11.0
+   },
+   "target2.0_mute6": {
+    "threshold": 0.005810172565428827,
+    "patient_sensitivity": 1.0,
+    "false_alarms_per_24h": 1.9566064700532675,
+    "alarm_ppv": 0.03491233466625654,
+    "median_lead_hours": 7.5
+   }
+  },
+  "utility": 0.3327584036258341
+ },
+ "boosting_values_only": {
+  "config": {
+   "leaves": 31,
+   "trees": 125
+  },
+  "n_features": 94,
+  "train_auroc": 0.9521298209904399,
+  "auroc": 0.8083059617717967,
+  "auroc_ci": [
+   0.7769079064312167,
+   0.8348481205271455
+  ],
+  "auprc": 0.07446491582106024,
+  "auprc_ci": [
+   0.04987930173338113,
+   0.10872116040135535
+  ],
+  "mean_predicted": 0.013750657220251589,
+  "prevalence": 0.013849551773418215,
+  "alarms": {
+   "target0.5_mute0": {
+    "threshold": 0.07147220414538785,
+    "patient_sensitivity": 0.39473684210526316,
+    "false_alarms_per_24h": 0.6273613096011433,
+    "alarm_ppv": 0.13462365591397848,
+    "median_lead_hours": 5.0
+   },
+   "target0.5_mute6": {
+    "threshold": 0.023898343993734833,
+    "patient_sensitivity": 0.6929824561403509,
+    "false_alarms_per_24h": 0.49764843445498247,
+    "alarm_ppv": 0.07317073170731707,
+    "median_lead_hours": 5.0
+   },
+   "target1.0_mute0": {
+    "threshold": 0.04505478896767418,
+    "patient_sensitivity": 0.5526315789473685,
+    "false_alarms_per_24h": 1.1309341301805897,
+    "alarm_ppv": 0.11644336175395859,
+    "median_lead_hours": 5.0
+   },
+   "target1.0_mute6": {
+    "threshold": 0.012449013842479133,
+    "patient_sensitivity": 0.8421052631578947,
+    "false_alarms_per_24h": 0.976276471352475,
+    "alarm_ppv": 0.048906439854191984,
+    "median_lead_hours": 6.5
+   },
+   "target2.0_mute0": {
+    "threshold": 0.027065689382798325,
+    "patient_sensitivity": 0.7105263157894737,
+    "false_alarms_per_24h": 2.119994803170066,
+    "alarm_ppv": 0.08787228333780521,
+    "median_lead_hours": 5.0
+   },
+   "target2.0_mute6": {
+    "threshold": 0.006922334713713795,
+    "patient_sensitivity": 0.9912280701754386,
+    "false_alarms_per_24h": 1.93353254514746,
+    "alarm_ppv": 0.03320860617399439,
+    "median_lead_hours": 7.0
+   }
+  },
+  "utility": 0.2734609089764572
+ }
+}

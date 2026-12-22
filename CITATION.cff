@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it and the earlier article listed under references."
+title: "Does predictive uncertainty reduce sepsis false alarms across hospitals? Analysis code"
+authors:
+  - family-names: Dahamou
+    given-names: Ikram
+    affiliation: "Laboratory of Information Processing and Decision Support, Faculty of Sciences and Techniques, Sultan Moulay Slimane University, Beni-Mellal, Morocco"
+  - family-names: Daoui
+    given-names: Cherki
+    affiliation: "Laboratory of Information Processing and Decision Support, Faculty of Sciences and Techniques, Sultan Moulay Slimane University, Beni-Mellal, Morocco"
+references:
+  - type: article
+    title: "A reproducible deep learning baseline for synthetic ICU sepsis-status classification with Monte Carlo dropout and simulated alert escalation"
+    authors:
+      - family-names: Dahamou
+        given-names: Ikram
+      - family-names: Elbazzazi
+        given-names: Ayoub
+      - family-names: Daoui
+        given-names: Cherki
+    journal: "Discover Applied Sciences"
+    year: 2026
+    doi: "10.1007/s42452-026-10123-z"
+license: MIT

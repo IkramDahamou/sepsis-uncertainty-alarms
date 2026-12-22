@@ -1,0 +1,21 @@
+# Whitelist: only code, tests, the protocol, the frozen split and aggregate results are published.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CITATION.cff
+!/requirements.txt
+!/src/
+!/experiments/
+!/tests/
+!/data/
+!/docs/
+/docs/*
+!/docs/PROTOCOLE.md
+!/docs/PROTOCOL.md
+__pycache__/
+*.pyc
+.pytest_cache/
+*.parquet
+*.keras
+*.h5

@@ -1,0 +1,61 @@
+{
+ "hospital": {
+  "Emory": {
+   "patients": 20000,
+   "septic_patients": 1142,
+   "septic_pct": 5.71,
+   "onset_censored": 223,
+   "patient_hours": 761995,
+   "positive_hours_pct": 1.41,
+   "median_hours": 38.0,
+   "missing_vitals_pct": 31.1,
+   "missing_labs_pct": 96.2
+  }
+ },
+ "split": {
+  "calib": {
+   "patients": 3000,
+   "septic_patients": 172,
+   "septic_pct": 5.73,
+   "onset_censored": 33,
+   "patient_hours": 113981,
+   "positive_hours_pct": 1.42,
+   "median_hours": 38.0,
+   "missing_vitals_pct": 31.2,
+   "missing_labs_pct": 96.2
+  },
+  "test": {
+   "patients": 4000,
+   "septic_patients": 228,
+   "septic_pct": 5.7,
+   "onset_censored": 43,
+   "patient_hours": 152730,
+   "positive_hours_pct": 1.4,
+   "median_hours": 38.0,
+   "missing_vitals_pct": 31.0,
+   "missing_labs_pct": 96.2
+  },
+  "train": {
+   "patients": 11000,
+   "septic_patients": 628,
+   "septic_pct": 5.71,
+   "onset_censored": 115,
+   "patient_hours": 418314,
+   "positive_hours_pct": 1.42,
+   "median_hours": 38.0,
+   "missing_vitals_pct": 31.0,
+   "missing_labs_pct": 96.2
+  },
+  "val": {
+   "patients": 2000,
+   "septic_patients": 114,
+   "septic_pct": 5.7,
+   "onset_censored": 32,
+   "patient_hours": 76970,
+   "positive_hours_pct": 1.38,
+   "median_hours": 39.0,
+   "missing_vitals_pct": 31.4,
+   "missing_labs_pct": 96.3
+  }
+ }
+}
