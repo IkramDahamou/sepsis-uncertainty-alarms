@@ -59,6 +59,8 @@ python experiments/table_variables.py
 python experiments/step4_hirid_check.py           # harmonisation check, prints aggregates only
 python experiments/step4_hirid_predict.py SEED    # SEED = 1..10, and boost
 python experiments/step2_evaluate.py 128 0.3 hirid
+python experiments/step2_errors_stratified.py 128 0.3 hirid
+python experiments/step3_test_boosting.py hirid
 ```
 
 Training the ten LSTM networks takes several hours on a CPU. Results may differ slightly across hardware and library versions.
