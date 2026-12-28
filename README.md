@@ -8,13 +8,13 @@ It follows our earlier work on synthetic data, which must be cited with this cod
 
 ## Question
 
-Hourly sepsis models are trained on 20,000 intensive care patients from Emory University Hospital (PhysioNet/Computing in Cardiology Challenge 2019, hospital system B). We test whether adding predictive uncertainty (Monte Carlo Dropout, deep ensembles) to an alarm rule detects more patients with sepsis than the predicted risk alone, **at the same false-alarm burden**, and whether uncertainty identifies wrong decisions better than the distance to the alarm threshold. The frozen models will then be tested on HiRID (Bern University Hospital, Switzerland).
+Hourly sepsis models are trained on 20,000 intensive care patients from Emory University Hospital (PhysioNet/Computing in Cardiology Challenge 2019, hospital system B). We test whether adding predictive uncertainty (Monte Carlo Dropout, deep ensembles) to an alarm rule detects more patients with sepsis than the predicted risk alone, **at the same false-alarm burden**, and whether uncertainty identifies wrong decisions better than the distance to the alarm threshold. The frozen models are then tested on 20,336 patients from hospital system A (Beth Israel Deaconess Medical Center, Boston; protocol amendment 1). A second external test on HiRID (Bern University Hospital, Switzerland) is planned if access is granted.
 
 ## Data
 
 No data are included in this repository.
 
-- **Challenge 2019** (open access, CC BY 4.0): Reyna et al., *Crit Care Med* 2020;48(2):210-217, doi:10.1097/CCM.0000000000004145; data doi:10.13026/v64v-d857. Only hospital system B (Emory) is used. `src/download_challenge2019.py` downloads it and checks every file against the published MD5.
+- **Challenge 2019** (open access, CC BY 4.0): Reyna et al., *Crit Care Med* 2020;48(2):210-217, doi:10.1097/CCM.0000000000004145; data doi:10.13026/v64v-d857. Hospital system B (Emory) is used for development, hospital system A (Beth Israel Deaconess) only as an external test. `src/download_challenge2019.py` downloads it and checks every file against the published MD5.
 - **HiRID v1.1.1** (credentialed access, doi:10.13026/nkwc-js72). Requires PhysioNet credentialing and the HiRID data use agreement. Never commit HiRID data or derived patient-level files.
 
 Data are stored outside the repository, by default in `C:/SepsisNet_data/challenge2019` and `C:/SepsisNet_data/hirid`; set `SEPSIS_DATA` and `HIRID_DATA` to change this.
@@ -36,7 +36,7 @@ Data are stored outside the repository, by default in `C:/SepsisNet_data/challen
 Python 3.13; `pip install -r requirements.txt`.
 
 ```
-python src/download_challenge2019.py              # Challenge data, Emory only
+python src/download_challenge2019.py              # Challenge data, both hospitals
 python src/describe_data.py                       # hourly table, frozen split, cohort description
 python -m pytest -q tests
 
@@ -54,6 +54,15 @@ python experiments/step3_test_boosting.py test
 python experiments/step3_calibration_subgroups.py # post hoc
 python experiments/figures.py
 python experiments/table_variables.py
+
+# external test on hospital A: run once, with frozen models
+python experiments/step5_bidmc_check.py           # description only, no model
+python experiments/step5_bidmc_predict.py SEED    # SEED = 1..10, and boost
+python experiments/step2_evaluate.py 128 0.3 bidmc
+python experiments/step2_evaluate.py 128 0.3 bidmc nocensor
+python experiments/step2_errors_stratified.py 128 0.3 bidmc
+python experiments/step3_test_boosting.py bidmc
+python experiments/step5_bidmc_matched_detail.py  # post hoc breakdown by model
 
 # HiRID external test (credentialed users only, run locally)
 python experiments/step4_hirid_check.py           # harmonisation check, prints aggregates only
