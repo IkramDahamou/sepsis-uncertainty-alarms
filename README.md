@@ -1,6 +1,6 @@
 # Does predictive uncertainty reduce sepsis false alarms across hospitals?
 
-Code for the study *Does predictive uncertainty reduce sepsis false alarms across hospitals? Development and external validation of prediction models in intensive care* (Dahamou I, Daoui C; manuscript in preparation).
+Code for the study *Does predictive uncertainty reduce sepsis false alarms across hospitals? Development and external validation of prediction models in intensive care* (Dahamou I, Daoui C; manuscript in preparation). Reserved Zenodo DOI, active once the archive is published: 10.5281/zenodo.25717912
 
 It follows our earlier work on synthetic data, which must be cited with this code:
 
