@@ -1,4 +1,4 @@
-"""Figures for the article (Emory data only; HiRID panels will be added after access).
+"""Figures for the article (results: Emory data only).
 
 usage: python experiments/figures.py        writes article/figures/fig*.pdf and .png
 Uses saved predictions of the 10 LSTM networks (128 units, dropout 0.3) on the calibration
@@ -73,7 +73,7 @@ def figure1():
     box(78, 44, 46, 15, "Models fitted\nGradient boosting\nLSTM, 10 seeds, MC Dropout\n2 ensembles of 5 networks")
     box(78, 22, 46, 13, "Threshold and $\\alpha$ tuned\nfor 1 false alarm\nper 24 patient-hours")
     box(134, 22, 58, 13, "Single final evaluation\nrisk alone vs risk + $\\alpha\\cdot$uncertainty\nat equal alarm burden")
-    box(134, 44, 58, 15, "External test (planned)\nHiRID, Bern University Hospital\n(Switzerland)\nmodels and thresholds frozen",
+    box(134, 44, 58, 15, "External test, hospital A\nBeth Israel Deaconess (USA)\n20,336 patients, 1,790 with sepsis\nmodels and thresholds frozen",
         fill="#ffffff", edge=INK2, dashed=True)
     arrow(68.5, 52.5, 77.5, 52.5)          # training -> models
     arrow(68.5, 38.5, 77.5, 48)            # validation -> model selection
@@ -82,7 +82,7 @@ def figure1():
     arrow(124.5, 28.5, 133.5, 28.5)        # tuning -> evaluation
     arrow(68.5, 10.5, 163, 10.5)
     arrow(163, 10.5, 163, 21.5)            # test -> evaluation
-    arrow(124.5, 52, 133.5, 52)            # frozen models -> HiRID
+    arrow(124.5, 52, 133.5, 52)            # frozen models -> hospital A
     save(fig, "fig1_design")
 
 
