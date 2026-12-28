@@ -108,7 +108,7 @@ Bootstrap **by patient** (2,000 resamples), 10 training seeds, paired comparison
 
 ## Amendment 1: Challenge hospital A as external test (28/12/2026)
 
-**Status of amendment 1: PENDING** (agreement of both authors required; the status in the French file applies).
+**Status of amendment 1: APPROVED** (agreement of C. Daoui reported by I. Dahamou on 28/12/2026, before any prediction on hospital A).
 
 **Change.** The initial choice of "no data from Beth Israel" is lifted. Hospital A of the Challenge 2019 (Beth Israel Deaconess Medical Center, Boston; 20,336 patients) becomes the first external test. HiRID remains planned as a second external test if access is granted before submission.
 

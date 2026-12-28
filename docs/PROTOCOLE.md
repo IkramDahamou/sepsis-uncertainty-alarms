@@ -105,7 +105,7 @@ Bootstrap **par patient** (2 000 tirages), 10 graines d'entraînement, comparais
 
 ## Amendement 1 : hôpital A du Challenge comme test externe (28/12/2026)
 
-**Statut de l'amendement 1 : EN ATTENTE** (accord des deux auteurs requis ; écrire APPROUVÉ et la date une fois l'accord donné).
+**Statut de l'amendement 1 : APPROUVÉ** (accord de C. Daoui rapporté par I. Dahamou le 28/12/2026, avant toute prédiction sur l'hôpital A).
 
 **Changement.** Le choix initial « aucune donnée du Beth Israel » est levé. L'hôpital A du Challenge 2019 (Beth Israel Deaconess Medical Center, Boston ; 20 336 patients) devient le premier test externe. HiRID reste prévu comme second test externe si l'accès est accordé avant la soumission.
 
