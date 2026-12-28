@@ -54,36 +54,52 @@ for g in (range(1, 6), range(6, 11)):
 
 # ---------------------------------------------------------------- figure 1: design
 def figure1():
-    fig, ax = plt.subplots(figsize=(190 * MM, 62 * MM))
-    ax.set_xlim(0, 196), ax.set_ylim(0, 62), ax.axis("off")
+    """Flow diagram. Coordinates: x to the right, y downwards, in units of 1/1776 of the width."""
+    navy, light = "#0b2a5b", "#dce9f8"
+    with plt.rc_context({"font.family": "STIXGeneral", "mathtext.fontset": "stix"}):
+        fig = plt.figure(figsize=(150 * MM, 150 * MM * 616 / 1776))
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_xlim(0, 1776), ax.set_ylim(654, 38), ax.axis("off")
 
-    def box(x, y, w, h, text, fill="#f4f7fc", edge=BLUE, dashed=False):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.5", fc=fill, ec=edge,
-                                    lw=1, ls="--" if dashed else "-"))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=6.5, color=INK, linespacing=1.3)
+        def box(x0, y0, x1, y1, lines, rule=None, dashed=False):
+            """lines: (text, y, style) with style n(ormal), b(old) or i(talic); rule: y of a separating line."""
+            ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=16",
+                                        fc="#f3f6fc" if dashed else light, ec=navy, lw=0.9, ls=(0, (4, 2.5)) if dashed else "-"))
+            for t, y, st in lines:
+                ax.text((x0 + x1) / 2, y, t, ha="center", va="center", fontsize=7.6, color="#111111",
+                        weight="bold" if st == "b" else "normal", style="italic" if st == "i" else "normal")
+            if rule:
+                ax.plot([x0 + 30, x1 - 30], [rule, rule], color=navy, lw=0.7)
 
-    def arrow(x0, y0, x1, y1):
-        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=8, color=INK2, lw=0.9))
+        def path(*pts, head=True):
+            x, y = zip(*pts)
+            ax.plot(x[:-1] if head else x, y[:-1] if head else y, color=navy, lw=1, solid_joinstyle="miter")
+            if head:
+                ax.add_patch(FancyArrowPatch(pts[-2], pts[-1], arrowstyle="-|>", mutation_scale=7, color=navy, lw=1, shrinkA=0, shrinkB=0))
 
-    box(2, 24, 30, 14, "Emory University\nHospital (USA)\n20,000 patients\n1,142 with sepsis")
-    splits = [("Training\n11,000", 48), ("Validation\n2,000", 34), ("Calibration\n3,000", 20), ("Internal test\n4,000", 6)]
-    for t, y in splits:
-        box(42, y, 26, 9, t)
-        arrow(32.5, 31, 41.5, y + 4.5)
-    box(78, 44, 46, 15, "Models fitted\nGradient boosting\nLSTM, 10 seeds, MC Dropout\n2 ensembles of 5 networks")
-    box(78, 22, 46, 13, "Threshold and $\\alpha$ tuned\nfor 1 false alarm\nper 24 patient-hours")
-    box(134, 22, 58, 13, "Single final evaluation\nrisk alone vs risk + $\\alpha\\cdot$uncertainty\nat equal alarm burden")
-    box(134, 44, 58, 15, "External test, hospital A\nBeth Israel Deaconess (USA)\n20,336 patients, 1,790 with sepsis\nmodels and thresholds frozen",
-        fill="#ffffff", edge=INK2, dashed=True)
-    arrow(68.5, 52.5, 77.5, 52.5)          # training -> models
-    arrow(68.5, 38.5, 77.5, 48)            # validation -> model selection
-    arrow(68.5, 24.5, 77.5, 28.5)          # calibration -> tuning
-    arrow(101, 43.5, 101, 35.5)              # models -> tuning
-    arrow(124.5, 28.5, 133.5, 28.5)        # tuning -> evaluation
-    arrow(68.5, 10.5, 163, 10.5)
-    arrow(163, 10.5, 163, 21.5)            # test -> evaluation
-    arrow(124.5, 52, 133.5, 52)            # frozen models -> hospital A
-    save(fig, "fig1_design")
+        box(12, 245, 312, 525, [("Emory University", 290, "n"), ("Hospital (USA)", 332, "n"), ("20,000 patients", 426, "b"),
+                                ("1,142 with sepsis", 474, "i")], rule=378)
+        for t, n, y in (("Training", "11,000", 143), ("Validation", "2,000", 294), ("Calibration", "3,000", 441), ("Internal test", "4,000", 588)):
+            box(428, y - 57, 668, y + 57, [(t, y - 21, "n"), (f"({n})", y + 21, "n")])
+            path((352, y), (424, y))
+        path((312, 385), (352, 385), head=False)
+        path((352, 143), (352, 588), head=False)
+        box(748, 60, 1180, 280, [("Models fitted and selected", 98, "b"), ("Gradient boosting", 146, "n"), ("LSTM, 10 seeds, MC Dropout", 192, "n"),
+                                 ("2 ensembles of 5 networks", 238, "n")])
+        box(748, 355, 1180, 527, [("Threshold and $\\alpha$ tuned", 397, "b"), ("for 1 false alarm", 441, "n"), ("per 24 patient-hours", 485, "n")])
+        box(1296, 48, 1764, 318, [("External test: hospital A", 86, "b"), ("Beth Israel Deaconess (USA)", 130, "n"), ("20,336 patients", 194, "b"),
+                                  ("1,790 with sepsis", 236, "i"), ("models and thresholds frozen", 282, "n")], rule=162, dashed=True)
+        box(1296, 355, 1764, 527, [("Single final evaluation", 397, "b"), ("risk alone vs risk + $\\alpha\\cdot$uncertainty", 441, "n"),
+                                   ("at equal alarm burden", 485, "n")])
+        path((668, 143), (744, 143))                             # training -> models fitted
+        path((668, 294), (708, 294), (708, 225), (744, 225))     # validation -> model selection
+        path((668, 441), (744, 441))                             # calibration -> thresholds
+        path((964, 280), (964, 351))                             # models -> thresholds
+        path((1180, 143), (1292, 143))                           # frozen models -> hospital A
+        path((1180, 441), (1292, 441))                           # thresholds -> internal evaluation
+        path((1238, 441), (1238, 260), (1292, 260))              # frozen thresholds -> hospital A
+        path((668, 588), (1530, 588), (1530, 531))               # internal test -> evaluation
+        save(fig, "fig1_design")
 
 
 # ---------------------------------------------------------------- figure 2: sensitivity vs burden
