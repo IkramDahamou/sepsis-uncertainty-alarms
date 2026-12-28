@@ -1,6 +1,6 @@
 # Does predictive uncertainty reduce sepsis false alarms across hospitals?
 
-Code for the study *Does predictive uncertainty reduce sepsis false alarms across hospitals? A patient-level evaluation on real intensive care data* (Dahamou I, Daoui C; manuscript in preparation).
+Code for the study *Does predictive uncertainty reduce sepsis false alarms across hospitals? Development and external validation of prediction models in intensive care* (Dahamou I, Daoui C; manuscript in preparation).
 
 It follows our earlier work on synthetic data, which must be cited with this code:
 
@@ -29,6 +29,7 @@ Data are stored outside the repository, by default in `C:/SepsisNet_data/challen
 | `data/splits_seed2026.csv` | frozen patient-level split (training, validation, calibration, internal test) |
 | `docs/PROTOCOL.md` | analysis protocol, including the external validation rules fixed before HiRID access (English translation) |
 | `docs/PROTOCOLE.md` | original protocol in French (applies if the two differ) |
+| `models/` | final frozen models: 10 LSTM weight files (128 units, dropout 0.3, seeds 1-10), gradient boosting (scikit-learn 1.8, joblib), and SHA-256 checksums |
 | `tests/` | unit tests, including leakage checks |
 
 ## Reproducing the analyses
@@ -71,6 +72,8 @@ python experiments/step2_evaluate.py 128 0.3 hirid
 python experiments/step2_errors_stratified.py 128 0.3 hirid
 python experiments/step3_test_boosting.py hirid
 ```
+
+The scripts read models from `<SEPSIS_DATA>/models`. The files in `models/` are the ones used in the article. The LSTM input scaler is not stored: it is recomputed from the Emory training split, as in `step3_predict_test.py`. The prediction scripts also compare their output with the validation predictions saved by steps 1 and 2, so those steps must be run first. Load the `.joblib` file only from a source you trust, since this format can execute code.
 
 Training the ten LSTM networks takes several hours on a CPU. Results may differ slightly across hardware and library versions.
 

@@ -1,4 +1,4 @@
-# Whitelist: only code, tests, the protocol, the frozen split and aggregate results are published.
+# Whitelist: only code, tests, the protocol, the frozen split, the final model weights and aggregate results are published.
 /*
 !/.gitignore
 !/README.md
@@ -9,6 +9,7 @@
 !/experiments/
 !/tests/
 !/data/
+!/models/
 !/docs/
 /docs/*
 !/docs/PROTOCOLE.md
@@ -19,3 +20,4 @@ __pycache__/
 *.parquet
 *.keras
 *.h5
+!/models/*.weights.h5
