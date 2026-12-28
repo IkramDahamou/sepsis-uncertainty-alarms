@@ -1,6 +1,6 @@
-"""Gradient boosting on the internal test split (step 3) or HiRID (step 4), threshold from Emory calib.
+"""Gradient boosting on the internal test split (step 3), hospital A (step 5) or HiRID (step 4), threshold from Emory calib.
 
-usage: step3_test_boosting.py [test|hirid]
+usage: step3_test_boosting.py [test|bidmc|hirid]
 """
 import json, sys
 from pathlib import Path

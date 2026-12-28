@@ -1,7 +1,8 @@
 """Step 2: does uncertainty improve alarms or error detection? (Emory, val split)
 
-usage: step2_evaluate.py UNITS DROPOUT [val|test|hirid]   seeds 1-10; default val. "test" = the single
+usage: step2_evaluate.py UNITS DROPOUT [val|test|bidmc|hirid] [nocensor]   seeds 1-10; default val. "test" = the single
 final evaluation on the internal test split (step3_predict_test.py), same calib thresholds and alphas.
+"nocensor": sensitivity analysis without evaluation patients positive from their first hour.
 MC Dropout: 10 models. Deep ensembles: seeds 1-5 and 6-10 (two independent ensembles).
 """
 import json
@@ -24,9 +25,15 @@ stem = f"lstm_u{sys.argv[1]}_d{sys.argv[2]}"
 EV = sys.argv[3] if len(sys.argv) > 3 else "val"
 pred_dir = lambda ev: __import__("hirid").ROOT / "predictions" if ev == "hirid" else ROOT / "models"
 runs = {s: pd.read_parquet(ROOT / f"models/{stem}_s{s}.parquet") for s in range(1, 11)}
-if EV != "val":  # "test" (step3) or "hirid" (step4): calib rows from Emory, evaluation rows appended
+if EV != "val":  # "test" (step3), "bidmc" (step5) or "hirid" (step4): calib rows from Emory, evaluation rows appended
     runs = {s: pd.concat([r, pd.read_parquet(pred_dir(EV) / f"{stem}_s{s}_{EV}.parquet")], ignore_index=True)
             for s, r in runs.items()}
+NOCENSOR = "nocensor" in sys.argv[4:]
+if NOCENSOR:  # calibration rows are untouched, so thresholds and alphas do not change
+    first = runs[1][runs[1].split == EV].groupby("patient").SepsisLabel.first()
+    drop = first.index[first == 1]
+    print(f"sensitivity analysis: {len(drop)} {EV} patients positive from the first hour removed")
+    runs = {s: r[~((r.split == EV) & r.patient.isin(drop))].reset_index(drop=True) for s, r in runs.items()}
 info = runs[1][["patient", "ICULOS", "SepsisLabel", "split"]]
 assert all(r[info.columns].equals(info) for r in runs.values())
 D = {s: info[info.split == s].reset_index(drop=True) for s in ("calib", EV)}
@@ -93,4 +100,4 @@ for m, models in methods.items():
     out[m]["error_detection"]["sd_beats_margin"] = f"{int((e.sd > e.margin).sum())}/{len(e)}"
     print(m, "errors", out[m]["error_detection"])
 print(json.dumps(out["discrimination"], indent=1))
-(HERE / f"experiments/results/step2_evaluate{'' if EV == 'val' else '_' + EV}.json").write_text(json.dumps(out, indent=1))
+(HERE / f"experiments/results/step2_evaluate{'' if EV == 'val' else '_' + EV}{'_nocensor' if NOCENSOR else ''}.json").write_text(json.dumps(out, indent=1))

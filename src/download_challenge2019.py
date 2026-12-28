@@ -1,10 +1,11 @@
-"""Download the Emory part (hospital B, 20,000 patients) of PhysioNet Challenge 2019.
+"""Download PhysioNet Challenge 2019: Emory (hospital B) and Beth Israel Deaconess (hospital A).
 
-Hospital A (Beth Israel Deaconess) is deliberately not used in this project.
+Hospital B is the development site. Hospital A is used only as an external test
+(protocol amendment 1, 28 December 2026).
 
 Source: PhysioNet's public AWS mirror (s3://physionet-open), no account needed.
 Every file is checked against the MD5 published by the mirror. The files are
-stored as one zip in C:/SepsisNet_data/challenge2019 (outside OneDrive);
+stored as one zip per hospital in C:/SepsisNet_data/challenge2019 (outside OneDrive);
 override with the SEPSIS_DATA environment variable. A finished zip is skipped.
 """
 import hashlib
@@ -21,7 +22,7 @@ from pathlib import Path
 HOST = "physionet-open.s3.amazonaws.com"
 PREFIX = "challenge-2019/1.0.0/training/"
 ROOT = Path(os.environ.get("SEPSIS_DATA", "C:/SepsisNet_data/challenge2019"))
-EXPECTED = {"training_setB": 20000}
+EXPECTED = {"training_setB": 20000, "training_setA": 20336}
 NS = {"s": "http://s3.amazonaws.com/doc/2006-03-01/"}
 _local = threading.local()
 

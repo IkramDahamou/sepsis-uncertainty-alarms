@@ -23,6 +23,17 @@ def test_counts_and_unique_hours(data):
     assert (df.groupby("patient").ICULOS.diff().dropna() == 1).all()
 
 
+def test_external_hospital_is_separate_and_well_formed(data):
+    if not (c.ROOT / "training_setA.zip").exists():
+        pytest.skip("hospital A not downloaded")
+    a, emory = c.load_external(), data[1]
+    assert set(a.hospital) == {"BIDMC"} and a.patient.nunique() == 20336
+    assert not set(a.patient) & set(emory.index)
+    assert list(a.columns) == list(data[0].columns)
+    assert (a.groupby("patient").ICULOS.diff().dropna() == 1).all()
+    assert (a.groupby("patient").SepsisLabel.diff().dropna() >= 0).all()
+
+
 def test_label_never_returns_to_zero(data):
     df, _ = data
     assert (df.groupby("patient").SepsisLabel.diff().dropna() >= 0).all()

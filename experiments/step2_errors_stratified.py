@@ -12,7 +12,7 @@ stem = f"lstm_u{sys.argv[1]}_d{sys.argv[2]}"
 EV = sys.argv[3] if len(sys.argv) > 3 else "val"
 pred_dir = lambda ev: __import__("hirid").ROOT / "predictions" if ev == "hirid" else ROOT / "models"
 runs = {s: pd.read_parquet(ROOT / f"models/{stem}_s{s}.parquet") for s in range(1, 11)}
-if EV != "val":  # "test" (step3) or "hirid" (step4): calib rows from Emory, evaluation rows appended
+if EV != "val":  # "test" (step3), "bidmc" (step5) or "hirid" (step4): calib rows from Emory, evaluation rows appended
     runs = {s: pd.concat([r, pd.read_parquet(pred_dir(EV) / f"{stem}_s{s}_{EV}.parquet")], ignore_index=True)
             for s, r in runs.items()}
 info = runs[1][["patient", "ICULOS", "SepsisLabel", "split"]]

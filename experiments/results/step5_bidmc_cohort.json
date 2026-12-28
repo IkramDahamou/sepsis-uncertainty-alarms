@@ -1,0 +1,28 @@
+{
+ "BIDMC": {
+  "patients": 20336,
+  "septic_patients": 1790,
+  "septic_pct": 8.8,
+  "onset_censored": 203,
+  "patient_hours": 790215,
+  "positive_hours_pct": 2.17,
+  "median_hours": 39.0,
+  "median_age": 64.67,
+  "men_pct": 58.2,
+  "missing_vitals_pct": 33.7,
+  "missing_labs_pct": 93.5
+ },
+ "Emory_train": {
+  "patients": 11000,
+  "septic_patients": 628,
+  "septic_pct": 5.71,
+  "onset_censored": 115,
+  "patient_hours": 418314,
+  "positive_hours_pct": 1.42,
+  "median_hours": 38.0,
+  "median_age": 62.0,
+  "men_pct": 54.1,
+  "missing_vitals_pct": 31.0,
+  "missing_labs_pct": 96.2
+ }
+}

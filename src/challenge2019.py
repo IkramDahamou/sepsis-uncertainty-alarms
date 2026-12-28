@@ -1,8 +1,9 @@
-"""Load the Emory part of Challenge 2019 and define leakage-safe patient splits.
+"""Load Challenge 2019 and define leakage-safe patient splits.
 
 Emory (hospital B) is the development site: train / val / calib / test.
-Hospital A (Beth Israel Deaconess) is deliberately not used. The external test
-will be HiRID (Bern), loaded by a separate module once access is granted.
+Hospital A (Beth Israel Deaconess, "BIDMC") is an external test only (protocol amendment 1,
+28 December 2026). It lives in its own table, so load_table() still returns Emory alone.
+HiRID (Bern) is loaded by a separate module.
 
 SepsisLabel is already shifted by the organisers: it becomes 1 six hours BEFORE
 onset. So onset hour = first positive hour + 6, unless the patient's first
@@ -19,6 +20,7 @@ import pandas as pd
 
 ROOT = Path(os.environ.get("SEPSIS_DATA", "C:/SepsisNet_data/challenge2019"))
 HOSPITALS = {"Emory": "training_setB"}
+EXTERNAL = {"BIDMC": "training_setA"}
 VITALS = ["HR", "O2Sat", "Temp", "SBP", "MAP", "DBP", "Resp", "EtCO2"]
 LABS = ["BaseExcess", "HCO3", "FiO2", "pH", "PaCO2", "SaO2", "AST", "BUN", "Alkalinephos",
         "Calcium", "Chloride", "Creatinine", "Bilirubin_direct", "Glucose", "Lactate",
@@ -29,10 +31,10 @@ COLUMNS = VITALS + LABS + STATIC + ["ICULOS", "SepsisLabel"]
 SPLITS = {"train": 0.55, "val": 0.10, "calib": 0.15, "test": 0.20}
 
 
-def build_table() -> pd.DataFrame:
-    """Parse the zip into <ROOT>/hourly.parquet (one row per patient-hour)."""
+def build_table(hospitals: dict = HOSPITALS, table: str = "hourly.parquet") -> pd.DataFrame:
+    """Parse the zip(s) into <ROOT>/<table> (one row per patient-hour)."""
     frames = []
-    for hospital, folder in HOSPITALS.items():
+    for hospital, folder in hospitals.items():
         with zipfile.ZipFile(ROOT / f"{folder}.zip") as z:
             names = sorted(z.namelist())
             texts = [z.read(n).decode().strip().split("\n") for n in names]
@@ -45,13 +47,20 @@ def build_table() -> pd.DataFrame:
         frames.append(df)
     df = pd.concat(frames, ignore_index=True)
     df[["ICULOS", "SepsisLabel"]] = df[["ICULOS", "SepsisLabel"]].astype("int16")
-    df.to_parquet(ROOT / "hourly.parquet", index=False)
+    df.to_parquet(ROOT / table, index=False)
     return df
 
 
 def load_table() -> pd.DataFrame:
+    """Emory only."""
     path = ROOT / "hourly.parquet"
     return pd.read_parquet(path) if path.exists() else build_table()
+
+
+def load_external() -> pd.DataFrame:
+    """Hospital A only: external test, never used for fitting or tuning."""
+    path = ROOT / "hourly_bidmc.parquet"
+    return pd.read_parquet(path) if path.exists() else build_table(EXTERNAL, path.name)
 
 
 def patient_table(df: pd.DataFrame) -> pd.DataFrame:

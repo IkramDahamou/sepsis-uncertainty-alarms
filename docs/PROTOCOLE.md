@@ -4,7 +4,7 @@
 
 ## Données
 
-**Choix du projet :** aucune donnée du Beth Israel (hôpital A du Challenge, MIMIC).
+**Choix du projet :** aucune donnée du Beth Israel (hôpital A du Challenge, MIMIC). *(Modifié par l'amendement 1, en fin de document.)*
 
 **Étape 1, développement : Emory** (Atlanta, États-Unis), mesuré sur les données :
 
@@ -102,3 +102,25 @@ Bootstrap **par patient** (2 000 tirages), 10 graines d'entraînement, comparais
 - Secondaire : la même comparaison avec des seuils ajustés à charge égale sur HiRID (« sens_diff_matched »), pour séparer l'effet du changement de charge de celui de l'incertitude ; détection d'erreurs par type de décision ; AUROC/AUPRC.
 - Analyse de sensibilité prévue : sans les patients positifs dès la première heure.
 - Seuls des résultats agrégés sortent de l'ordinateur local.
+
+## Amendement 1 : hôpital A du Challenge comme test externe (28/12/2026)
+
+**Statut de l'amendement 1 : EN ATTENTE** (accord des deux auteurs requis ; écrire APPROUVÉ et la date une fois l'accord donné).
+
+**Changement.** Le choix initial « aucune donnée du Beth Israel » est levé. L'hôpital A du Challenge 2019 (Beth Israel Deaconess Medical Center, Boston ; 20 336 patients) devient le premier test externe. HiRID reste prévu comme second test externe si l'accès est accordé avant la soumission.
+
+**Raison.** L'accès à HiRID est retardé par la procédure d'accréditation. L'hôpital A est en accès libre, avec les mêmes variables et la même définition du sepsis.
+
+**Ce qui était connu au moment de la décision.** Les résultats du test interne d'Emory étaient connus. Aucune donnée de l'hôpital A n'avait été téléchargée ni analysée dans ce projet. Des performances publiées par d'autres équipes sur cet hôpital étaient connues (Aaron et al. 2026). À déclarer dans l'article.
+
+**Règle d'analyse, fixée avant toute prédiction sur l'hôpital A :**
+- Modèles, normalisation, seuils et α : **ceux d'Emory, figés**. Rien n'est réentraîné ni recalibré. Tous les patients de l'hôpital A sont inclus.
+- Avant l'évaluation, seule une description est permise (effectifs, valeurs manquantes, distributions : `step5_bidmc_check.py`). Elle ne sert pas à modifier les modèles.
+- Critère principal : écart de sensibilité par patient entre p + α·σ et p seul, règle simple, cible de 1 fausse alarme par 24 heures-patient fixée sur la calibration d'Emory. La charge réellement observée est toujours rapportée.
+- Si les deux règles n'ont pas la même charge à l'hôpital A, l'écart de sensibilité seul ne permet pas de conclure : il est lu avec la comparaison à charge égale (« sens_diff_matched »).
+- Secondaire : détection d'erreurs par type de décision, autres règles d'alarme, AUROC, AUPRC.
+- Analyse de sensibilité : sans les patients positifs dès la première heure.
+- H3 est évaluée d'abord d'Emory vers l'hôpital A, puis vers HiRID si disponible.
+- L'évaluation est lancée une seule fois. Toute analyse ajoutée ensuite est signalée comme post hoc.
+
+**Limites.** Les deux hôpitaux sont américains : ce test ne répond pas à la question du changement de pays. Le transfert entre ces deux hôpitaux a déjà été étudié ; l'apport porte sur l'incertitude à charge d'alarmes égale.
