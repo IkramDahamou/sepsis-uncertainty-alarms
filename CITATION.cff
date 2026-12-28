@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it and the earlier article listed under references."
-title: "Does predictive uncertainty reduce sepsis false alarms across hospitals? Analysis code"
+title: "Does predictive uncertainty reduce sepsis false alarms across hospitals? Analysis code and trained models"
 authors:
   - family-names: Dahamou
     given-names: Ikram
